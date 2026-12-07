@@ -1,0 +1,333 @@
+/* Styles dédiés à la page CV (scopés pour ne pas affecter le reste du site) */
+
+.cv-wrapper {
+  --cv-ink: #1c2430;
+  --cv-muted: #5a6573;
+  --cv-accent: #1f4e79;
+  --cv-line: #d6dde5;
+  --cv-soft: #f2f5f8;
+  width: 100%;
+  padding: 0 1rem 2.5rem;
+}
+
+body:has(.cv-wrapper) .md-main__inner {
+  max-width: none;
+  margin-top: 0;
+}
+
+body:has(.cv-wrapper) .md-content {
+  max-width: none;
+}
+
+body:has(.cv-wrapper) .md-content__inner {
+  margin: 0 auto;
+  padding: 0;
+  max-width: none;
+}
+
+body:has(.cv-wrapper) .md-content__inner::before {
+  display: none;
+}
+
+/* Barre d'action au-dessus du CV, alignée en haut à gauche de la feuille */
+body:has(.cv-wrapper) .md-content__inner > p:has(> .cv-no-print) {
+  box-sizing: border-box;
+  width: 210mm;
+  max-width: 100%;
+  margin: 1.5rem auto 0.85rem;
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Feuille A4 du CV */
+.md-typeset .cv-page,
+.md-typeset .cv-page * {
+  box-sizing: border-box;
+}
+
+.md-typeset .cv-page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background: #fff;
+  padding: 13mm 14mm 11mm;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: var(--cv-ink);
+  font-size: 10.2pt;
+  line-height: 1.38;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* En-tête */
+.md-typeset .cv-page header {
+  border-bottom: 2px solid var(--cv-accent);
+  padding-bottom: 4mm;
+  margin-bottom: 4.5mm;
+}
+
+.md-typeset .cv-page h1 {
+  font-family: inherit;
+  font-size: 24pt;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.1;
+  color: var(--cv-ink);
+  margin: 0;
+}
+
+.md-typeset .cv-page .role {
+  font-size: 12.5pt;
+  color: var(--cv-accent);
+  font-weight: 600;
+  margin-top: 1.2mm;
+}
+
+.md-typeset .cv-page .target {
+  font-size: 10pt;
+  color: var(--cv-muted);
+  margin-top: 0.8mm;
+}
+
+.md-typeset .cv-page .contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 6mm;
+  margin-top: 2.8mm;
+  font-size: 9.4pt;
+}
+
+.md-typeset .cv-page .contact a {
+  color: var(--cv-ink);
+  text-decoration: none;
+}
+
+.md-typeset .cv-page .contact a:hover {
+  color: var(--cv-accent);
+  text-decoration: underline;
+}
+
+/* Mise en page */
+.md-typeset .cv-page .grid {
+  display: grid;
+  grid-template-columns: 61mm 1fr;
+  gap: 8mm;
+}
+
+.md-typeset .cv-page h2 {
+  font-family: inherit;
+  font-size: 10.5pt;
+  text-transform: uppercase;
+  letter-spacing: 1.1px;
+  color: var(--cv-accent);
+  font-weight: 700;
+  border-bottom: 1px solid var(--cv-line);
+  padding-bottom: 1mm;
+  margin: 0 0 2.4mm 0;
+  line-height: 1.38;
+}
+
+.md-typeset .cv-page section {
+  margin: 0 0 4.6mm 0;
+}
+
+.md-typeset .cv-page section:last-child {
+  margin-bottom: 0;
+}
+
+.md-typeset .cv-page h3 {
+  font-family: inherit;
+  color: var(--cv-ink);
+  margin: 0;
+  line-height: 1.38;
+}
+
+.md-typeset .cv-page p {
+  margin: 0;
+}
+
+/* Colonne gauche */
+.md-typeset .cv-page .skill {
+  margin-bottom: 2.4mm;
+}
+
+.md-typeset .cv-page .skill h3 {
+  font-size: 9.6pt;
+  font-weight: 700;
+  margin-bottom: 0.5mm;
+}
+
+.md-typeset .cv-page .skill p {
+  font-size: 9.2pt;
+  color: var(--cv-ink);
+}
+
+.md-typeset .cv-page .plain p {
+  font-size: 9.3pt;
+  margin-bottom: 0.8mm;
+}
+
+.md-typeset .cv-page .plain span {
+  color: var(--cv-muted);
+}
+
+/* Colonne droite */
+.md-typeset .cv-page .item {
+  margin-bottom: 3.2mm;
+}
+
+.md-typeset .cv-page .item:last-child {
+  margin-bottom: 0;
+}
+
+.md-typeset .cv-page .item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3mm;
+}
+
+.md-typeset .cv-page .item-head h3 {
+  font-size: 10.3pt;
+  font-weight: 700;
+}
+
+.md-typeset .cv-page .date {
+  font-size: 9.2pt;
+  color: var(--cv-muted);
+  white-space: nowrap;
+}
+
+.md-typeset .cv-page .where {
+  font-size: 9.3pt;
+  color: var(--cv-muted);
+  font-style: italic;
+  margin-top: 0.2mm;
+}
+
+.md-typeset .cv-page ul {
+  list-style: none;
+  margin: 1mm 0 0 0;
+  padding: 0;
+}
+
+.md-typeset .cv-page li {
+  position: relative;
+  list-style: none;
+  margin: 0 0 0.5mm 0;
+  padding: 0 0 0 3.4mm;
+  font-size: 9.5pt;
+}
+
+.md-typeset .cv-page li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2.1mm;
+  width: 1.3mm;
+  height: 1.3mm;
+  background: var(--cv-accent);
+  border-radius: 50%;
+}
+
+.md-typeset .cv-page .tech {
+  font-size: 8.9pt;
+  color: var(--cv-accent);
+  margin-top: 0.8mm;
+}
+
+.md-typeset .cv-page .note {
+  font-size: 9.5pt;
+  margin-top: 0.6mm;
+}
+
+.md-typeset .cv-page img {
+  width: auto;
+  border-radius: 0;
+}
+
+/* Responsive mobile / tablette */
+@media screen and (max-width: 860px) {
+  body:has(.cv-wrapper) .md-content__inner > p:has(> .cv-no-print) {
+    width: 100%;
+    padding: 0 0.75rem;
+    margin: 1rem auto 0.75rem;
+  }
+
+  .cv-wrapper {
+    padding: 0 0.75rem 2rem;
+  }
+
+  .md-typeset .cv-page {
+    width: 100%;
+    min-height: auto;
+    padding: 1.25rem;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .md-typeset .cv-page .grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .md-typeset .cv-page .item-head {
+    flex-wrap: wrap;
+  }
+}
+
+/* Export PDF / Impression A4 */
+@page cv-a4 {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html:has(.cv-wrapper),
+  body:has(.cv-wrapper) {
+    background: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body:has(.cv-wrapper) .md-header,
+  body:has(.cv-wrapper) .md-tabs,
+  body:has(.cv-wrapper) .md-sidebar,
+  body:has(.cv-wrapper) .md-footer,
+  body:has(.cv-wrapper) .md-dialog,
+  body:has(.cv-wrapper) .cv-no-print,
+  body:has(.cv-wrapper) p:has(> .cv-no-print) {
+    display: none !important;
+  }
+
+  body:has(.cv-wrapper) .md-container,
+  body:has(.cv-wrapper) .md-main,
+  body:has(.cv-wrapper) .md-main__inner,
+  body:has(.cv-wrapper) .md-content,
+  body:has(.cv-wrapper) .md-content__inner,
+  body:has(.cv-wrapper) .cv-wrapper {
+    display: block !important;
+    background: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    animation: none !important;
+  }
+
+  .md-typeset .cv-page {
+    page: cv-a4;
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
+    padding: 13mm 14mm 11mm !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+  }
+
+  .md-typeset .cv-page .grid {
+    grid-template-columns: 61mm 1fr !important;
+    gap: 8mm !important;
+  }
+}

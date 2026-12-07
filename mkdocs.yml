@@ -22,10 +22,12 @@ theme:
       bug: fontawesome/solid/robot
       example: fontawesome/solid/flask
       quote: fontawesome/solid/quote-left
+      print: fontawesome/solid/print
 
 extra_css:
   - stylesheets/index.css
   - stylesheets/aurora.css
+  - stylesheets/cv.css
 
 extra_javascript:
   - javascripts/aurora.js
@@ -80,6 +82,7 @@ markdown_extensions:
   - attr_list
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
 
 plugins:
   - search:
