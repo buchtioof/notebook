@@ -71,6 +71,7 @@ nav:
     - projects/2026-01-23.md
     - projects/2026-02-13.md
     - projects/2026-11-10.md
+  - CV: cv.md
   
 markdown_extensions:
   - tables
